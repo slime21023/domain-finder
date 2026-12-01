@@ -1,0 +1,22 @@
+{
+  "name": "@repo/backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "encore run",
+    "gen:client": "encore gen client --lang=typescript --output=../../packages/api-client/src/client.ts",
+    "build": "tsc --noEmit && encore check",
+    "check": "encore check",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc domain-finder/domain-finder.test.ts --outDir .tmp-test --module ES2022 --target ES2022 --moduleResolution bundler --esModuleInterop --skipLibCheck && node --test .tmp-test/domain-finder.test.js && node -e \"require('fs').rmSync('.tmp-test', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "encore.dev": "^1.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "fast-check": "^3.23.2",
+    "typescript": "^5.7.2"
+  }
+}

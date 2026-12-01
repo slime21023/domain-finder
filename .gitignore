@@ -1,0 +1,15 @@
+node_modules/
+.turbo/
+dist/
+.tmp-test/
+*.tsbuildinfo
+
+# Encore generated files
+.encore/
+encore.gen/
+apps/backend/.encore/
+apps/backend/encore.gen/
+apps/backend/frontend/dist/
+
+# Generated API client
+packages/api-client/src/client.ts

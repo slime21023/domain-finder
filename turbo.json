@@ -1,0 +1,52 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "gen:client": {
+      "inputs": [
+        "encore.app",
+        "domain-finder/**/*.ts",
+        "!domain-finder/**/*.test.ts"
+      ],
+      "outputs": [
+        "../../packages/api-client/src/client.ts"
+      ]
+    },
+    "@repo/web#build": {
+      "dependsOn": ["@repo/backend#gen:client"],
+      "inputs": [
+        "src/**",
+        "index.html",
+        "vite.config.ts",
+        "tsconfig.json",
+        "../../packages/api-client/src/client.ts"
+      ],
+      "outputs": [
+        "dist/**",
+        "../backend/frontend/dist/**"
+      ]
+    },
+    "@repo/backend#build": {
+      "dependsOn": ["@repo/web#build", "@repo/backend#gen:client"],
+      "inputs": [
+        "encore.app",
+        "domain-finder/**/*.ts",
+        "frontend/**",
+        "!domain-finder/**/*.test.ts"
+      ],
+      "outputs": []
+    },
+    "build": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["@repo/backend#gen:client"]
+    },
+    "typecheck": {
+      "dependsOn": ["@repo/backend#gen:client"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

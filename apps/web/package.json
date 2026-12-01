@@ -1,0 +1,20 @@
+{
+  "name": "@repo/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node -e \"const fs=require('fs'); fs.rmSync('../backend/frontend/dist',{recursive:true,force:true}); fs.cpSync('dist','../backend/frontend/dist',{recursive:true});\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/api-client": "*",
+    "solid-js": "^1.9.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.2.0",
+    "vite-plugin-solid": "^2.11.2"
+  }
+}
